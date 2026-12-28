@@ -1,0 +1,30 @@
+/* Pocket Locker – shared theme, matching the app's look (cream, gold and deep teal, with the blue logo).
+   Linked last on every page, so colours and fonts are changed here only. */
+:root {
+  --bg: #FFFCF6; --bg-alt: #F7F0E1; --card: #FFFFFF;
+  --text: #12303A; --muted: #55666C; --border: #EADFC8;
+  --blue: #0B52D6; --blue-soft: #F7EBCF; --cyan: #F5B83D;
+  --teal: #12303A; --teal-2: #1F5868; --gold: #F5B83D; --gold-soft: #F7E3B4; --cream: #F5F0E4;
+  --grad: linear-gradient(135deg, #1F5868 0%, #12303A 100%);
+  --green: #15803D;
+  --shadow: 0 10px 28px rgba(82, 62, 18, 0.07);
+  --shadow-lg: 0 28px 56px rgba(40, 34, 14, 0.20);
+}
+body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); }
+.site-header { background: rgba(255, 252, 246, 0.93); }
+.tools { background: rgba(255, 252, 246, 0.96); }
+.filters button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); }
+.badge-new { color: var(--teal); background: var(--gold); border-color: transparent; }
+.grad-text { background: none; color: var(--teal-2); box-shadow: inset 0 -0.18em 0 var(--gold); }
+.feat p.use { background: var(--cream); color: #3B4F56; }
+.feat p.use b { color: var(--teal); }
+.hero::before { background: radial-gradient(ellipse, rgba(245, 184, 61, 0.22), transparent 65%); }
+th, table.facts th { background: var(--bg-alt); }
+code { background: var(--cream); }
+.note { background: #FFF6DF; border-color: #F0DBA6; }
+.summary { box-shadow: var(--shadow); }
+.search:focus { outline: 2px solid rgba(31, 88, 104, 0.35); border-color: var(--teal-2); }
+.cta-box { box-shadow: 0 18px 40px rgba(18, 48, 58, 0.25); }
+.article-wrap p, .article-wrap li, .tldr, table.facts td { color: #3B4F56; }
+.article-wrap .cta-box li { color: rgba(255, 255, 255, 0.95); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }

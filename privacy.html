@@ -9,7 +9,7 @@
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #FFFFFF; --card: #FFFFFF; --text: #0F172A; --muted: #5B6478; --border: #E3E8F1;
@@ -62,6 +62,7 @@
   .f-links a:hover { color: var(--text); }
   .copy { color: var(--muted); font-size: 0.85rem; }
 </style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -71,10 +72,13 @@
       <img src="logo.png?v=3" alt="">
       Pocket Locker
     </a>
-    <nav class="nav">
-      <a href="index.html#features">Features</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#categories">My Space</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="features.html">All Features</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
       <a href="guides/">Guides</a>
-      <a href="privacy.html" class="active">Privacy</a>
       <a href="support.html">Support</a>
       <a class="nav-cta" href="https://apps.apple.com/in/app/pocket-locker-private-vault/id6813628223" target="_blank" rel="noopener">Download</a>
     </nav>
@@ -84,7 +88,7 @@
 <main class="page">
   <a href="index.html" class="back">← Back to Pocket Locker</a>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 27 September 2026</p>
+  <p class="updated">Last updated: 28 December 2026</p>
 
   <p>This Privacy Policy explains how Pocket Locker ("the app", "we", "us") handles your information. It describes exactly what the app does — no more, no less.</p>
 
@@ -92,7 +96,7 @@
     <h2>The short version</h2>
     <ul>
       <li>Everything you add is stored <strong>on your device</strong>. We don't run any server that receives your documents, and we can't see, access or recover them.</li>
-      <li>Sensitive text (titles, numbers, notes, passwords) is <strong>encrypted with AES-256</strong> on your device.</li>
+      <li>Sensitive text (titles, numbers, notes, passwords, health details) is <strong>encrypted with AES-256</strong> on your device.</li>
       <li>Scanning and auto-fill <strong>happen on your phone</strong> — your document images are not sent to us.</li>
       <li>Backup is <strong>optional and off by default</strong>. If you turn it on, it goes to a private app folder in <strong>your own</strong> Google Drive.</li>
       <li><strong>No ads, no accounts, and we never sell or share your data.</strong></li>
@@ -100,12 +104,13 @@
   </div>
 
   <h2>What's stored, and where</h2>
-  <p>Everything you add — titles, notes, reference and account numbers, passwords, folder names, and any photos or PDFs you attach — is stored inside the app's private storage on your device.</p>
+  <p>Everything you add — titles, notes, reference and account numbers, passwords and 2FA keys, payment and investment details, health records, folder names, and any photos or files you attach — is stored inside the app's private storage on your device.</p>
   <ul>
-    <li><strong>Sensitive text fields</strong> (titles, provider names, notes, account/reference numbers, extra fields like IFSC or UPI ID, folder names and passwords) are individually encrypted with AES-256 before they're written to the app's local database. Dates and amounts are stored without this extra encryption so the app can sort by them and schedule reminders.</li>
-    <li><strong>Photos and PDFs</strong> you attach are saved in the app's private folder on your device, which other apps cannot open. They are protected by your phone's own security and the app lock; they are not individually encrypted by the app.</li>
+    <li><strong>Sensitive text fields</strong> (titles, provider names, notes, account/reference numbers, extra fields like IFSC or UPI ID, payment-plan and health details, folder names, passwords and 2FA keys) are individually encrypted with AES-256 before they're written to the app's local database. Dates and amounts are stored without this extra encryption so the app can sort by them and schedule reminders.</li>
+    <li><strong>Photos, PDFs and other files</strong> you attach are saved in the app's private folder on your device, which other apps cannot open. They are protected by your phone's own security and the app lock; they are not individually encrypted by the app.</li>
     <li><strong>The encryption key</strong> is generated on your device and kept in your phone's secure storage (the iOS Keychain or Android Keystore).</li>
-    <li><strong>App settings</strong> (such as reminders, Light/Dark mode and auto-lock time) are stored on your device only.</li>
+    <li><strong>App settings</strong> (such as reminders, Light/Dark mode and auto-lock time) are stored on your device, and are part of your Google Drive backup if you turn it on.</li>
+    <li><strong>The activity log</strong> keeps a history of what was done in the app and when, for example an entry added, a field copied or a backup made. It records the names of entries and which fields changed, but not what was in them. Entry names are encrypted. The log stays on your device, and is part of your Google Drive backup if you turn it on.</li>
   </ul>
 
   <h2>Document scanner and auto-fill</h2>
@@ -115,21 +120,31 @@
     <li>On Android, Google Play services may download the scanner or text-recognition component the first time you use it, and Google's ML Kit may send Google <strong>anonymous diagnostic and usage information</strong> (for example device model, OS version and performance data) — not the content of your documents. See <a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">Google's ML Kit data disclosure</a>.</li>
   </ul>
 
+  <h2>Translating a document</h2>
+  <p>On Android, documents are translated <strong>on your phone</strong> with Google's ML Kit. The first time you use a language, its translation model is downloaded from Google. The document and its text are not sent to us or to Google for translation. ML Kit may send Google the same kind of diagnostic and usage information described above. On iPhone, the app only shows the text it read; if you then use your phone's own Translate, Apple's terms apply.</p>
+
+  <h2>Password Autofill and 2FA codes</h2>
+  <p>If you turn on Password Autofill, your phone asks Pocket Locker for logins that match the app or website you're signing in to. Matching happens on your phone, and nothing is filled before you confirm with your fingerprint, face or screen lock. 2FA codes are also worked out on your phone. We never receive any of this.</p>
+
   <h2>Optional Google Drive backup</h2>
   <p>Backup is <strong>off by default</strong>. If you choose to turn it on:</p>
   <ul>
     <li>You sign in with your own Google account through Google's standard sign-in page. We never see your Google password. The sign-in token that lets the app back up is kept in your phone's secure storage.</li>
-    <li>Your app database (with its encrypted fields), your attached photos and PDFs, and the encryption key needed to restore them are uploaded to the hidden <strong>application data folder</strong> in your Google Drive. This folder doesn't appear in your normal Drive and can only be accessed by Pocket Locker signed in to your account — not by other apps or by us.</li>
+    <li>Your app database (with its encrypted fields and the activity log), your attached photos and files, and the encryption key needed to restore them are uploaded to the hidden <strong>application data folder</strong> in your Google Drive. This folder doesn't appear in your normal Drive and can only be accessed by Pocket Locker signed in to your account — not by other apps or by us.</li>
     <li>We request only the <code>drive.appdata</code> permission — the most limited Drive permission, which cannot see, read or change any of your other Drive files.</li>
-    <li>Because the key is stored in the same private folder so that you can restore on a new phone, your backup is protected by the security of your Google account. We recommend turning on 2-Step Verification for your Google account.</li>
+    <li>Each backup also notes which phone made it (the phone's name and an identifier created by the app), so the app can tell you when a vault has moved to another phone. This is stored only in your own Drive.</li>
+    <li>Because the key is stored in the same private folder so that you can restore on a new phone, your backup is protected by the security of your Google account. You can also set an optional 6-digit <strong>Backup PIN</strong>, which locks that key so that restoring needs the PIN. We recommend turning on 2-Step Verification for your Google account.</li>
     <li>You can disconnect backup at any time in the app, or remove Pocket Locker's access from your Google Account's security settings.</li>
   </ul>
 
   <h2>Reminders</h2>
-  <p>Expiry and note reminders are scheduled as <strong>local notifications on your device</strong>. They are not sent through any server of ours. Notification text includes the document's title so you know what's due.</p>
+  <p>Reminders for documents, payments, health and notes are scheduled as <strong>local notifications on your device</strong>. They are not sent through any server of ours. Notification text includes the document's title so you know what's due.</p>
 
   <h2>Sharing, copying and exporting</h2>
-  <p>Your data only leaves the app when you choose to move it — for example when you copy a value, share or download an attachment, or export your vault as a ZIP file (Premium). When you do, it goes to the app or place you pick (such as your Photos, Files, or a messaging app), and that destination's own privacy practices apply.</p>
+  <p>Your data only leaves the app when you choose to move it — for example when you copy a value, share or download an attachment, or export your vault as a password-locked ZIP file, or make a locked file to share with another Pocket Locker. When you do, it goes to the app or place you pick (such as your Photos, Files, or a messaging app), and that destination's own privacy practices apply.</p>
+
+  <p>A file made for another Pocket Locker is locked with AES-256 and a code shown to you once. It is not uploaded by us; you send it yourself. Anyone who has both the file and the code can open it.</p>
+  <p>If you turn on <strong>Show in Calendar</strong>, the date and name you choose are added to the calendar you pick, such as your Google Calendar. You can hide names in the app.</p>
 
   <h2>Premium subscription</h2>
   <p>If you upgrade to Premium, payment is handled entirely by Apple (App Store) or Google (Google Play). We never see or store your payment details. The app asks the store whether your subscription is active so it can unlock Premium features. You can manage or cancel your subscription in your App Store or Google Play subscription settings.</p>
@@ -141,7 +156,8 @@
     <tr><td>Camera</td><td>To take photos of documents and use the document scanner.</td></tr>
     <tr><td>Photos</td><td>To attach photos you choose from your gallery, and to save a document to your Photos when you tap Download.</td></tr>
     <tr><td>Face ID / Fingerprint</td><td>To lock the app. This is handled entirely by your phone's operating system — the app never receives your biometric data.</td></tr>
-    <tr><td>Notifications</td><td>To show reminders you've set for expiring documents and notes.</td></tr>
+    <tr><td>Notifications</td><td>To show reminders you've set for documents, payments, medicines, visits and notes. On Android 12 and later, “Alarms &amp; reminders” lets them arrive on time.</td></tr>
+    <tr><td>Calendar</td><td>Only if you turn on Show in Calendar, to add the dates you choose.</td></tr>
   </table>
   </div>
   <p>None of these permissions are used to collect or send data to us.</p>
@@ -156,7 +172,7 @@
   <h2>Deleting your data</h2>
   <ul>
     <li><strong>A document:</strong> deleting it moves it to the in-app Trash, where it's permanently removed after 30 days, or sooner if you empty Trash yourself. Its attachments and reminders are removed with it.</li>
-    <li><strong>Everything:</strong> Settings → Delete Vault permanently erases every document, attachment, reminder and setting on your device.</li>
+    <li><strong>Everything:</strong> More → Delete Vault permanently erases every document, attachment, reminder and setting on your device.</li>
     <li><strong>Uninstalling</strong> the app removes its data from your device. On iPhone, the encryption key may remain in the iOS Keychain, but it cannot be used without the deleted data.</li>
     <li><strong>Google Drive backup</strong> stays in your Drive until you delete it — for example by removing Pocket Locker's app data from your Google Drive settings (Manage apps).</li>
   </ul>
@@ -176,6 +192,8 @@
   <div class="wrap">
     <div class="f-links">
       <a href="index.html">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="features.html">All Features</a>
       <a href="guides/">Guides</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy Policy</a>
